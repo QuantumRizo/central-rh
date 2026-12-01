@@ -137,3 +137,11 @@
   --z-sheet: 1000;
   --fab-size: 52px;
 }
+
+:root {
+  /* Temporada navideña (src/styles/holiday.css) */
+  --holiday-red: #e5484d;
+  --holiday-green: #30a46c;
+  --holiday-gold: #f5c451;
+  --holiday-snow: #ffffff;
+}

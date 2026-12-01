@@ -21,6 +21,7 @@ Un módulo nuevo = un archivo nuevo en `src/styles/` importado al final de `src/
 2. **Un solo ancho de página.** Todo módulo se renderiza dentro de `.content` (máx. `--page-width`, 1200 px). No pongas `max-width` ni `width` en el contenedor de un módulo.
 3. **Una sola superficie.** Las tarjetas usan borde `--color-border`, radio `--radius-lg`, sombra `--shadow-xs` y relleno `--card-padding`. Agrega la clase nueva al selector de "Card (surface)" en `components.css` en lugar de redefinirla.
 4. **Sin decoración.** Nada de degradados, glassmorphism (`backdrop-filter`), sombras de color, marcas de agua ni emojis como iconos. Iconos: `lucide-react`, 16–20 px.
+   - *Excepción de temporada:* del 1 de diciembre al 6 de enero se muestra la decoración navideña de `src/components/HolidayDecor.tsx` y `src/styles/holiday.css` (nieve en la barra lateral y el login, foquitos y gorrito en el logo). Se activa sola por fecha; no agregues decoración fuera de esos archivos.
 5. **Pesos de fuente:** 400 texto, 500 etiquetas, 600 títulos y cifras. No uses 700+ salvo casos justificados.
 6. **Sin `!important`** salvo para vencer estilos de etiquetas heredados (`.radio`, `.ai-overwrite`).
 7. **Breakpoints:** 1024 px (métricas a 2 columnas), 860 px (la barra lateral pasa arriba), 640 px (teléfono), 400 px (teléfono chico).

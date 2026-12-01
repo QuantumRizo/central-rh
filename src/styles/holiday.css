@@ -1,0 +1,162 @@
+/*
+ * Decoración navideña (1 dic – 6 ene). Excepción de temporada a la regla
+ * "sin decoración": discreta, sin interferir con el contenido y sin
+ * movimiento para quien pide movimiento reducido. Ver src/components/HolidayDecor.tsx.
+ */
+
+/* ---------- Nieve ---------- */
+
+/* .app-sidebar ya es position: fixed, que sirve de referencia para la nieve. */
+.login-brand {
+  position: relative;
+  overflow: hidden;
+}
+
+.app-sidebar > :not(.holiday-snow),
+.login-brand > :not(.holiday-snow) {
+  position: relative;
+  z-index: 1;
+}
+
+.holiday-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-snow span {
+  position: absolute;
+  top: -8px;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: var(--radius-full);
+  background: var(--holiday-snow);
+  opacity: var(--flake-opacity);
+  animation: holiday-snowfall var(--flake-duration) linear var(--flake-delay) infinite;
+}
+
+.holiday-snow span:nth-child(1)  { --flake-x: 6%;  --flake-size: 3px; --flake-opacity: 0.35; --flake-duration: 18s; --flake-delay: -2s; }
+.holiday-snow span:nth-child(2)  { --flake-x: 14%; --flake-size: 2px; --flake-opacity: 0.25; --flake-duration: 24s; --flake-delay: -11s; }
+.holiday-snow span:nth-child(3)  { --flake-x: 22%; --flake-size: 4px; --flake-opacity: 0.3;  --flake-duration: 20s; --flake-delay: -6s; }
+.holiday-snow span:nth-child(4)  { --flake-x: 31%; --flake-size: 2px; --flake-opacity: 0.3;  --flake-duration: 26s; --flake-delay: -19s; }
+.holiday-snow span:nth-child(5)  { --flake-x: 39%; --flake-size: 3px; --flake-opacity: 0.25; --flake-duration: 22s; --flake-delay: -3s; }
+.holiday-snow span:nth-child(6)  { --flake-x: 47%; --flake-size: 2px; --flake-opacity: 0.35; --flake-duration: 19s; --flake-delay: -14s; }
+.holiday-snow span:nth-child(7)  { --flake-x: 55%; --flake-size: 3px; --flake-opacity: 0.2;  --flake-duration: 25s; --flake-delay: -8s; }
+.holiday-snow span:nth-child(8)  { --flake-x: 63%; --flake-size: 2px; --flake-opacity: 0.3;  --flake-duration: 21s; --flake-delay: -16s; }
+.holiday-snow span:nth-child(9)  { --flake-x: 70%; --flake-size: 4px; --flake-opacity: 0.25; --flake-duration: 27s; --flake-delay: -1s; }
+.holiday-snow span:nth-child(10) { --flake-x: 77%; --flake-size: 2px; --flake-opacity: 0.35; --flake-duration: 23s; --flake-delay: -12s; }
+.holiday-snow span:nth-child(11) { --flake-x: 84%; --flake-size: 3px; --flake-opacity: 0.25; --flake-duration: 18s; --flake-delay: -7s; }
+.holiday-snow span:nth-child(12) { --flake-x: 90%; --flake-size: 2px; --flake-opacity: 0.3;  --flake-duration: 26s; --flake-delay: -21s; }
+.holiday-snow span:nth-child(13) { --flake-x: 95%; --flake-size: 3px; --flake-opacity: 0.2;  --flake-duration: 20s; --flake-delay: -4s; }
+.holiday-snow span:nth-child(14) { --flake-x: 51%; --flake-size: 2px; --flake-opacity: 0.25; --flake-duration: 28s; --flake-delay: -17s; }
+
+@keyframes holiday-snowfall {
+  from { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(6px, 50dvh, 0); }
+  to   { transform: translate3d(-4px, 102dvh, 0); }
+}
+
+/* ---------- Foquitos ---------- */
+
+.holiday-lights {
+  display: flex;
+  justify-content: space-between;
+  height: 12px;
+  padding: 0 var(--space-3);
+  pointer-events: none;
+}
+
+.holiday-lights span {
+  width: 5px;
+  height: 7px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--holiday-red);
+  animation: holiday-twinkle 3.2s ease-in-out infinite alternate;
+}
+
+.holiday-lights span:nth-child(even) { margin-top: 4px; }
+.holiday-lights span:nth-child(3n + 2) { background: var(--holiday-green); animation-delay: -1.1s; }
+.holiday-lights span:nth-child(3n) { background: var(--holiday-gold); animation-delay: -2.2s; }
+
+@keyframes holiday-twinkle {
+  from { opacity: 1; }
+  to   { opacity: 0.45; }
+}
+
+/* En la barra lateral, la serie cuelga del borde inferior de la marca. */
+.app-sidebar .holiday-lights {
+  flex-shrink: 0;
+  margin-bottom: -12px; /* no desplaza la navegación */
+}
+
+/* En el teléfono no hay barra lateral: la serie cuelga del borde superior. */
+.holiday-lights-top {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .holiday-lights-top {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    display: flex;
+    padding: 0 var(--space-4);
+  }
+
+  .holiday-lights-top span {
+    margin-top: 0;
+  }
+
+  .holiday-lights-top span:nth-child(even) {
+    margin-top: 2px;
+  }
+}
+
+/* ---------- Gorrito en el logo ---------- */
+
+.holiday-logo {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -22%;
+  left: -12%;
+  width: 40%;
+  height: auto;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.santa-hat-body {
+  fill: var(--holiday-red);
+}
+
+.santa-hat-trim {
+  fill: var(--holiday-snow);
+}
+
+.login-brand .holiday-logo {
+  width: min(260px, 60%);
+}
+
+.login-brand .holiday-logo .cn-login-logo {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow {
+    display: none;
+  }
+
+  .holiday-lights span {
+    animation: none;
+  }
+}

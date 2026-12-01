@@ -9,6 +9,7 @@ import { usePath } from "./lib/router";
 import { DEFAULT_PATH, MODULES, SECTIONS, type Access } from "./modules";
 import { HIDDEN_CLIENTS } from "./timesheets/utils";
 import { meets } from "./access/levels";
+import { HolidayLights, SantaHat, Snowfall } from "./components/HolidayDecor";
 
 export function Workspace({ session }: { session: Session }) {
   const [employee, setEmployee] = useState("");
@@ -85,10 +86,12 @@ export function Workspace({ session }: { session: Session }) {
   return (
     <main className="app">
       <aside className="app-sidebar">
+        <Snowfall />
         <div className="sidebar-brand">
-          <img className="cn-header-logo" src="/Logo_CN_2025_Negro.webp" alt="Central MX" />
+          <span className="holiday-logo"><img className="cn-header-logo" src="/Logo_CN_2025_Negro.webp" alt="Central MX" /><SantaHat /></span>
           <div><strong>Plataforma Central</strong></div>
         </div>
+        <HolidayLights />
         {SECTIONS.map((section) => {
           const items = visible.filter((module) => module.section === section);
           if (!items.length) return null;
@@ -108,6 +111,7 @@ export function Workspace({ session }: { session: Session }) {
           <div className="sidebar-user-actions"><button title="Salir" className="sidebar-logout" onClick={() => { if (canLeave()) sb.auth.signOut(); }}><LogOut size={17} /></button></div>
         </div>
       </aside>
+      <HolidayLights className="holiday-lights-top" />
       <section className="content">
         {active.render({ ...access, session, employee, clients, activities, draft, navigate: go })}
       </section>

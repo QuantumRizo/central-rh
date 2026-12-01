@@ -3,6 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import { sb } from "../lib/supabase";
 
 import { Skeleton } from "../components/LoadingSkeletons";
+import { SantaHat, Snowfall } from "../components/HolidayDecor";
 
 export type AuthView = "login" | "signup" | "forgot" | "reset";
 export function AuthScreen({
@@ -98,11 +99,15 @@ export function AuthScreen({
   return (
     <main className="login">
       <aside className="login-brand">
-        <img
-          className="cn-login-logo"
-          src="/Logo_CN_2025_Negro.webp"
-          alt="Central MX"
-        />
+        <Snowfall />
+        <span className="holiday-logo">
+          <img
+            className="cn-login-logo"
+            src="/Logo_CN_2025_Negro.webp"
+            alt="Central MX"
+          />
+          <SantaHat />
+        </span>
         <p className="login-brand-name">Plataforma Central</p>
       </aside>
       <form className="card auth-card" onSubmit={submit}>
