@@ -1,6 +1,6 @@
-# Central RH
+# Plataforma Central
 
-Plataforma interna de Recursos Humanos construida con React, TypeScript, Vite y Supabase.
+Plataforma interna de Central de Negocios (antes "Central RH"): módulos de Recursos Humanos y entrada única a las herramientas. Construida con React, TypeScript, Vite y Supabase. Repositorios hermanos: `cn-tools` (Curvas de alcance, Flow) y `cn-dashboards-clientes` (Simi, Sika, Senosiain); ver [docs/tools.md](docs/tools.md).
 
 ## Entorno vigente
 
