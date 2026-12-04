@@ -34,6 +34,10 @@ export const TOOLS: Tool[] = [
   { id: "senosiain", label: "Senosiain", section: "Clientes", group: "Senosiain", icon: Images,
     description: "Campañas digitales de Senosiain: YouTube, Meta, TikTok y Programmatic, con sus testigos.",
     url: url("simi", "/senosiain") },
+  // Competencia de la categoría colchones para Colchones América; por ahora con la franja de Plataforma Central.
+  { id: "colchones-america", label: "Colchones América", section: "Clientes", group: "Colchones América", icon: Tv,
+    description: "Inversión de la categoría colchones en TV y radio, SOI de América y perfil del comprador (TGI).",
+    url: url("simi", "/colchones-america") },
   { id: "street-planner", label: "Street Planner", section: "Simi", group: "Farmacias Similares", icon: MapPinned,
     description: "Sitios OOH, farmacias e impactos por estado, ciudad y radio.",
     url: url("simi", "/street-planner") },
